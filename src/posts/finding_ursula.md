@@ -2,7 +2,9 @@
 layout: post-layout.njk
 title: Finding Ursula
 date: 2024-07-04
-tags: blog,reading
+tags:
+  - blog
+  - reading
 ---
 
 As much as I love reading, I have come to realize that the act of reading requires quite a lot of effort. I mean this particularly for reading for pleasure. Reading for work or research is something I can manage to do quite easily as and when needed. Looking back, I've always had bursts of reading throughout my life, and almost all of them have been spurred by one book that was such a delightful experience to read that it ignites a frenzy of reading, until it eventually fizzles out a few books down and returns to the status quo of me picking up a book now and then.

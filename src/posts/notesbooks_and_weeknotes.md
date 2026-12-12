@@ -2,7 +2,10 @@
 layout: post-layout.njk
 title: Notebooks and Weeknotes
 date: 2025-05-26
-tags: blog,weeknote,meta
+tags:
+  - blog
+  - weeknote
+  - meta
 ---
 
 - As comfortable as I am with digital interfaces, one thing I just cannot manage digitally, at least consistently, is task management, planning and daily logging. I'm great at doing all of those on a notebook, but I've always wanted to do it digitally - I'll explain why below. This is why I've abandoned many notebooks in hopes of being able to manage my tasks and daily logging on an app, but nothing has ever really stuck. I've tried Things, Obsidian, Google Calendar, Apple Reminders and Notes and a bunch more. They are all great apps but none of them allows for my chaotic mind to plan and document in the way that it needs to. And I think the main reason of that is that every week or day requires a different way of organization and planning (as chaotic as that sounds), and no app can ever be versatile enough to allow me to switch things up as needed (at least not without effort). There are periods when I'd rather plan day by day, and there are periods when I'd rather have an overview of the entire week for planning, and sometimes I need to think in terms of months and quarters. And these are fundamentally different ways of thinking about time, so it's not just a matter of switching view from daily to weekly or monthly. So I think I've finally given up and completely abandoned the idea (once again, but this time hopefully for good). I've secured a bit fat B5 dot grid notebook, and it sits on my desk everyday, and that's where all my planning and logging happens — when and if it happens.
