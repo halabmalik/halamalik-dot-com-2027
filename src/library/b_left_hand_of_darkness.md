@@ -10,6 +10,6 @@ format: "Book"
 genre: ""
 external_url: "https://bookshop.org/a/114043/9780393882001"
 notes: ""
-thumbnail: "/images/library/thelefthandofdarkness.jpg"
+thumbnail: "/images/library/lefthandofdarkness.jpg"
 
 ---
