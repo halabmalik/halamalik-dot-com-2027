@@ -2,7 +2,7 @@
 layout: library-layout.njk
 title: "GNX"
 author: "Kendrick Lamar"
-status: "Listening"
+status: "Finished"
 end_date: 2025-05-26
 format: "Album"
 rating: "★★★★☆"

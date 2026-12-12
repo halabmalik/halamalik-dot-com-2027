@@ -330,15 +330,13 @@ a:hover, a:focus {
     }
 
     .hero-text {
-        font-size: 18vw; /* Slightly reduced font size */
-        /* Removed display: flex and flex-direction: column for natural text flow */
-        /* display: flex; */
-        /* flex-direction: column; */
+        font-size: 18vw;
     }
     
     .hero-section {
         padding: 1rem 0;
         margin: 0;
+        flex-direction: column;
         flex-grow: 1; /* Allow hero section to grow and push current-media down */
     }
 
@@ -560,6 +558,10 @@ a:hover, a:focus {
     text-align: left;
 }
 
+.hero-copy {
+    flex-direction: column;
+}
+
 .hero-text {
     font-family: 'Ease', sans-serif !important;
     font-weight: normal !important;
@@ -573,6 +575,12 @@ a:hover, a:focus {
 
 .hero-text .highlight {
     color: #00ffe7;
+}
+
+.hero-text .inline-image {
+    height: 0.7em;
+    width: auto;
+    vertical-align: baseline;
 }
 
 .current-media {
