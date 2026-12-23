@@ -34,8 +34,9 @@
 }
 
 .library-item.is-highlighted {
+    border-width: 3px;
     border-color: #00ffe7;
-    background-color: rgba(0, 255, 231, 0.1);
+    background-color: rgba(0, 255, 231, 0.16);
     position: relative;
     animation: pulse 2s infinite;
 }
@@ -79,6 +80,24 @@
     flex: 1;
 }
 
+.library-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.library-item .library-dates .note {
+    margin-top: 0;
+}
+
+.library-date-value {
+    color: #fff;
+}
+
+.library-card-note {
+    text-transform: none;
+}
+
 .library-title {
     margin: 0;
     font-size: 1.25rem;
@@ -116,6 +135,13 @@
     word-wrap: break-word;
     overflow-wrap: break-word;
     width: 100%;
+}
+
+.library-date-divider {
+    width: 100%;
+    margin: 0.25rem 0;
+    border: 0;
+    border-top: 1px solid #e2e8f0;
 }
 
 .library-meta-item a {

@@ -26,9 +26,8 @@ bodyClass: library-page
 
 
 <div class="library-grid">
-{% set activeItems = collections.library | activeItems %}
 
-{% for item in collections.library | sort(attribute='data.end_date', reverse=true) %}
+{% for item in collections.library | sortLibrary %}
     <article class="library-item{% if item.data.status in ['Currently Reading', 'Currently Watching', 'Listening'] %} is-highlighted{% endif %}" data-format="{% if item.data.format %}{{ item.data.format | slug }}{% endif %}">
         <div class="library-thumbnail">
             <img src="{% if item.data.thumbnail %}{{ item.data.thumbnail }}{% else %}https://placehold.co/300x400/e2e8f0/1e293b?text={{ item.data.title | urlencode }}{% endif %}" alt="{{ item.data.title }}">
@@ -58,10 +57,30 @@ bodyClass: library-page
                 <hr style="margin-top: 1rem;">
             </h3>
             
+            {% if item.data.format == "Book" or item.data.format == "TV Show" %}
+                {% if item.data.start_date or item.data.end_date %}
+                <div class="library-dates">
+                {% if item.data.start_date %}
+                <div class="note">Started: <span class="library-date-value">{{ item.data.start_date | date }}</span></div>
+                {% endif %}
+                {% if item.data.end_date %}
+                <div class="note">Finished: <span class="library-date-value">{{ item.data.end_date | date }}</span></div>
+                {% endif %}
+                </div>
+                {% endif %}
+            {% elif item.data.format == "Movie" and item.data.start_date %}
+                <div class="note">Watched on: <span class="library-date-value">{{ item.data.start_date | date }}</span></div>
+            {% endif %}
+
+            {% if (item.data.format == "Book" or item.data.format == "TV Show") and (item.data.start_date or item.data.end_date) %}
+            <hr class="library-date-divider">
+            {% elif item.data.format == "Movie" and item.data.start_date %}
+            <hr class="library-date-divider">
+            {% endif %}
      
             
             {% if item.data.notes %}
-            <div class="note">{{ item.data.notes }}</div>
+            <div class="note library-card-note">{{ item.data.notes }}</div>
             {% endif %}
 
             {% if item.content | safe | trim | length > 0 %}

@@ -1,0 +1,53 @@
+---
+layout: layout.njk
+title: Weeknotes | HBM
+---
+<h2 class="section-title">Weeknotes</h2>
+<p class="note">A log of the weeks, collected in one place.</p>
+<hr style="width: 100px; margin-left: 0; margin-bottom: .5rem;">
+
+<h4>Tags:</h4>
+<div class="tag-filter">
+    <button class="tag-filter-btn active" data-tag="all">all</button>
+    {% for tag in collections.weeknoteTagList %}
+    <button class="tag-filter-btn" data-tag="{{ tag }}">{{ tag }}</button>
+    {% endfor %}
+</div>
+<hr style="width: 100px; margin: 1.5rem 0;">
+
+<ul class="post-list">
+{% for post in collections.weeknotes | sort(attribute="data.date") | reverse %}
+  <li class="post-item-wrapper" data-tags="{% if post.data.tags %}{{ post.data.tags | join(' ') }}{% endif %}">
+    <div class="post-item">
+      <a href="{{ post.url }}">{{ post.data.title }}</a>
+      {% if post.data.date %}
+      <div class="post-date">{{ post.data.date | date | upper }}</div>
+      {% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ul>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.tag-filter-btn');
+    const postItems = document.querySelectorAll('.post-item-wrapper');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const selectedTag = button.getAttribute('data-tag');
+            postItems.forEach(post => {
+                if (selectedTag === 'all') {
+                    post.style.display = '';
+                } else {
+                    const postTags = post.getAttribute('data-tags').split(' ');
+                    post.style.display = postTags.includes(selectedTag) ? '' : 'none';
+                }
+            });
+        });
+    });
+});
+</script>

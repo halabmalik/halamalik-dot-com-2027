@@ -12,13 +12,23 @@ module.exports = function(eleventyConfig) {
         return new Date(date).toLocaleDateString('en-US', {
             year: 'numeric',
             month: 'long',
-            day: 'numeric'
+            day: 'numeric',
+            timeZone: 'UTC'
         });
     });
 
-    // Add a filter for active items
-    eleventyConfig.addFilter("activeItems", function(collection) {
-        return collection.filter(item => item.data.status === 'Currently Reading');
+    eleventyConfig.addFilter("sortLibrary", function(items) {
+        const activeStatuses = ["Currently Reading", "Currently Watching", "Listening"];
+        const isActive = item => activeStatuses.includes(item.data.status);
+        const dateValue = item => {
+            const date = item.data.end_date || item.data.start_date;
+            return date ? new Date(date).getTime() : 0;
+        };
+
+        return [...items].sort((a, b) => {
+            const activeDifference = Number(isActive(b)) - Number(isActive(a));
+            return activeDifference || dateValue(b) - dateValue(a);
+        });
     });
 
     // Add a debug filter
@@ -41,9 +51,18 @@ module.exports = function(eleventyConfig) {
     });
 
     // Configure collections
-    eleventyConfig.addCollection("posts", function(collection) {
-        return collection.getFilteredByGlob("src/posts/**/*.md");
-    });
+    const getBlogPosts = collection => collection.getFilteredByGlob("src/posts/**/*.md");
+    const getWeeknotes = collection => collection.getFilteredByGlob("src/weeknotes/**/*.md");
+    const getTags = items => [...new Set(items.flatMap(item => {
+        const tags = item.data.tags || [];
+        return Array.isArray(tags) ? tags : [tags];
+    }))].sort();
+
+    eleventyConfig.addCollection("posts", getBlogPosts);
+    eleventyConfig.addCollection("blogPosts", getBlogPosts);
+    eleventyConfig.addCollection("weeknotes", getWeeknotes);
+    eleventyConfig.addCollection("weeknoteTagList", collection => getTags(getWeeknotes(collection)));
+    eleventyConfig.addCollection("blogTagList", collection => getTags(getBlogPosts(collection)));
 
     eleventyConfig.addCollection("library", function(collection) {
         return collection.getFilteredByGlob("src/library/**/*.md");

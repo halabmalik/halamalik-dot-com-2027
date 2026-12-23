@@ -2,6 +2,7 @@
 layout: post-layout.njk
 title: Notebooks and Weeknotes
 date: 2025-05-26
+permalink: /posts/notesbooks_and_weeknotes/
 tags:
   - blog
   - weeknote

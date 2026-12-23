@@ -52,7 +52,8 @@ src/
 ├── images/        # Image files
 ├── js/            # JavaScript files
 ├── library/       # Library/book review content
-└── posts/         # Blog post content
+├── posts/         # Blog post content
+└── weeknotes/     # Weeknote content
 ```
 
 ## License

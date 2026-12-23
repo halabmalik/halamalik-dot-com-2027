@@ -3,21 +3,21 @@ layout: layout.njk
 title: Blog | HBM
 ---
 <h2 class="section-title">Blog</h2>
-<p class="note">Mostly weeknotes, in an effort to achieve some sort of consistency with posting. There might be an occassional blogpost or essay, but expect that to be very rare.
+<p class="note">Essays and occasional posts on the things I'm thinking about.
 </p>
  <hr style="width: 100px; margin-left: 0; margin-bottom: .5rem;">
 
 <h4>Tags:</h4>
 <div class="tag-filter">
     <button class="tag-filter-btn active" data-tag="all">all</button>
-    {% for tag in collections.tagList %}
+    {% for tag in collections.blogTagList %}
     <button class="tag-filter-btn" data-tag="{{ tag }}">{{ tag }}</button>
     {% endfor %}
 </div>
 <hr style="width: 100px; margin: 1.5rem 0;">
 
 <ul class="post-list">
-{% for post in collections.posts | sort(attribute="data.date") | reverse %}
+{% for post in collections.blogPosts | sort(attribute="data.date") | reverse %}
   <li class="post-item-wrapper" data-tags="{% if post.data.tags %}{{ post.data.tags | join(' ') }}{% endif %}">
     <div class="post-item">
       <a href="{{ post.url }}">{{ post.data.title }}</a>

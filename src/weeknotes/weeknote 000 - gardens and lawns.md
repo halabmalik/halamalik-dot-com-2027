@@ -2,6 +2,7 @@
 layout: post-layout.njk
 title: Weeknote 000 - A Garden While Time Happens
 date: 2025-06-01
+permalink: "/posts/weeknote 000 - gardens and lawns/"
 tags:
   - weeknote
   - reading

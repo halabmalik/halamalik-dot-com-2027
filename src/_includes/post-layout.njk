@@ -10,7 +10,16 @@
     {% include "nav.njk" %}
     <div class="container">
         <main class="post-content">
-            <a href="/posts" class="back-link">↑ BACK TO BLOG</a>
+            {% set isWeeknote = "weeknote" in tags %}
+            {% set archiveUrl = "/posts" %}
+            {% set archiveLabel = "BLOG" %}
+            {% set archivePosts = collections.blogPosts %}
+            {% if isWeeknote %}
+                {% set archiveUrl = "/weeknotes" %}
+                {% set archiveLabel = "WEEKNOTES" %}
+                {% set archivePosts = collections.weeknotes %}
+            {% endif %}
+            <a href="{{ archiveUrl }}" class="back-link">↑ BACK TO {{ archiveLabel }}</a>
             <h1 class="post-title">{{ title }}</h1>
             {% if subtitle %}
             <h2 class="post-subtitle">{{ subtitle }}</h2>
@@ -32,16 +41,15 @@
             {% endif %}
 
             <div class="post-navigation">
-                {% set posts = collections.posts %}
-                {% set currentIndex = posts | findIndex(page.url) %}
+                {% set currentIndex = archivePosts | findIndex(page.url) %}
                 {% if currentIndex > 0 %}
                 <div class="prev-post">
-                    ← <a href="{{ posts[currentIndex - 1].url }}">{{ posts[currentIndex - 1].data.title }}</a>
+                    ← <a href="{{ archivePosts[currentIndex - 1].url }}">{{ archivePosts[currentIndex - 1].data.title }}</a>
                 </div>
                 {% endif %}
-                {% if currentIndex < posts.length - 1 %}
+                {% if currentIndex < archivePosts.length - 1 %}
                 <div class="next-post">
-                    <a href="{{ posts[currentIndex + 1].url }}">{{ posts[currentIndex + 1].data.title }}</a> →
+                    <a href="{{ archivePosts[currentIndex + 1].url }}">{{ archivePosts[currentIndex + 1].data.title }}</a> →
                 </div>
                 {% endif %}
             </div>
