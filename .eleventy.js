@@ -1,4 +1,15 @@
+const { execFileSync } = require("node:child_process");
+
 module.exports = function(eleventyConfig) {
+    const lastUpdated = execFileSync("git", ["log", "-1", "--format=%cs"], {
+        cwd: __dirname,
+        encoding: "utf8"
+    }).trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(lastUpdated)) {
+        throw new Error(`Unable to determine the latest site update date from Git: "${lastUpdated}"`);
+    }
+    eleventyConfig.addGlobalData("lastUpdated", lastUpdated);
+
     // Copy the `css` directory to the output
     eleventyConfig.addPassthroughCopy("src/css");
     eleventyConfig.addPassthroughCopy("src/assets");
